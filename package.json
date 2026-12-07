@@ -1,0 +1,56 @@
+{
+  "name": "@milonlabs/milon-dapp-sdk",
+  "version": "1.0.0",
+  "description": "Milon DApp protocol, wallet discovery, and wallet session SDK.",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./protocol": {
+      "types": [
+        "./src/protocol.ts",
+        "./dist/protocol.d.ts"
+      ],
+      "import": "./dist/protocol.js"
+    },
+    "./rpc": {
+      "types": "./dist/rpc-client.d.ts",
+      "import": "./dist/rpc-client.js"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "build:watch": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest --silent=false"
+  },
+  "keywords": [
+    "milon",
+    "wallet",
+    "dapp",
+    "web3"
+  ],
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "jsdom": "^29.1.1",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MilonLabs/milon-dapp-sdk.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
